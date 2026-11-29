@@ -12,7 +12,8 @@ import java.util.ArrayList;
 
 public class EmprestimoServico {
 
-    private EmprestimoPersistencia emprestimoPersistencia;
+    // Inicializando diretamente aqui para evitar o valor null e rodar no main:
+    private EmprestimoPersistencia emprestimoPersistencia = new EmprestimoPersistencia();
 
     public void salvar(Emprestimo emprestimo){
         if(emprestimo.getItem().isDisponivel() == true){
