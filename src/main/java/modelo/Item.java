@@ -1,5 +1,7 @@
 package modelo;
 
+import servico.RegraMulta;
+
 public abstract class Item {
 
     private String patrimonio, descricao;
@@ -35,7 +37,6 @@ public abstract class Item {
     }
 
     public double calcularValorMulta(int diasAtraso){
-
         return regraMulta.calcularMulta(diasAtraso);
     }
 

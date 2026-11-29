@@ -1,4 +1,4 @@
-package modelo;
+package servico;
 
 public interface RegraMulta {
 

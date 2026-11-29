@@ -1,10 +1,12 @@
 package modelo;
 
+import java.util.ArrayList;
+
 public class Pessoa {
 
     private String nome;
-
     private String matricula;
+    private ArrayList<Emprestimo> emprestimos;
 
     public String getNome() {
         return nome;
@@ -22,9 +24,20 @@ public class Pessoa {
         this.matricula = matricula;
     }
 
+    public ArrayList<Emprestimo> getEmprestimos() {
+        return emprestimos;
+    }
+
+    public void setEmprestimos(ArrayList<Emprestimo> emprestimos) {
+        this.emprestimos = emprestimos;
+    }
+
     @Override
     public String toString() {
-        return "Nome: " + nome + "\n" +
-                "Matricula: " + matricula;
+        return "Pessoa{" +
+                "nome='" + nome + '\'' +
+                ", matricula='" + matricula + '\'' +
+                ", emprestimos=" + emprestimos +
+                '}';
     }
 }

@@ -1,6 +1,6 @@
-package modelo;
+package servico;
 
-public class SemMulta implements RegraMulta{
+public class SemMulta implements RegraMulta {
 
     @Override
     public double calcularMulta(int diasAtraso) {

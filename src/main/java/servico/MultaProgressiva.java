@@ -1,6 +1,6 @@
-package modelo;
+package servico;
 
-public class MultaProgressiva implements RegraMulta{
+public class MultaProgressiva implements RegraMulta {
     @Override
     public double calcularMulta(int diasAtraso) {
         if(diasAtraso == 0){

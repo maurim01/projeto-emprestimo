@@ -9,6 +9,12 @@ public class Emprestimo {
     private LocalDate dataPrevisao;
     private LocalDate dataDevolucaoReal;
 
+    public Emprestimo(Item item, Pessoa pessoa, LocalDate dataPrevisao) {
+        this.item = item;
+        this.pessoa = pessoa;
+        this.dataPrevisao = dataPrevisao;
+    }
+
     public Item getItem() {
         return item;
     }
@@ -47,5 +53,16 @@ public class Emprestimo {
 
     public void setDataDevolucaoReal(LocalDate dataDevolucaoReal) {
         this.dataDevolucaoReal = dataDevolucaoReal;
+    }
+
+    @Override
+    public String toString() {
+        return "Emprestimo{" +
+                "dataDevolucaoReal=" + dataDevolucaoReal +
+                ", dataPrevisao=" + dataPrevisao +
+                ", dataEmprestimo=" + dataEmprestimo +
+                ", pessoa=" + pessoa +
+                ", item=" + item +
+                '}';
     }
 }

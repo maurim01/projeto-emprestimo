@@ -1,4 +1,4 @@
-package modelo;
+package servico;
 
 public class MultaFixa implements RegraMulta {
 

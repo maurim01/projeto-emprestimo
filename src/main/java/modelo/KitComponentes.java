@@ -1,5 +1,7 @@
 package modelo;
 
+import servico.SemMulta;
+
 public class KitComponentes extends Item {
 
     public KitComponentes(String patrimonio, String descricao, boolean disponivel) {

@@ -1,8 +1,7 @@
 package teste;
 
 import modelo.Item;
-import modelo.Notebook;
-import modelo.RegraMulta;
+import servico.RegraMulta;
 
 public class RegraaMultaTeste extends Item{
 

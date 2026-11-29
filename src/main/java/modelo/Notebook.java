@@ -1,5 +1,7 @@
 package modelo;
 
+import servico.MultaFixa;
+
 public class Notebook extends Item{
 
     public Notebook(String patrimonio, String descricao, boolean disponivel) {
