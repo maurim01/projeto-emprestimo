@@ -11,5 +11,5 @@ public class EmprestimoPersistencia {
     public ArrayList<Emprestimo> listar(){
         return null; //tem que retornar uma lista de emprestimos
     }
-    public void deletar(){}
+    public void deletar(Emprestimo emprestimo){}
 }

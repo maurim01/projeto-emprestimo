@@ -9,10 +9,11 @@ public class Emprestimo {
     private LocalDate dataPrevisao;
     private LocalDate dataDevolucaoReal;
 
-    public Emprestimo(Item item, Pessoa pessoa, LocalDate dataPrevisao) {
+    public Emprestimo(Item item, Pessoa pessoa) {
         this.item = item;
         this.pessoa = pessoa;
-        this.dataPrevisao = dataPrevisao;
+        this.dataEmprestimo = LocalDate.now(); //pegar a data atual
+        this.dataPrevisao = dataEmprestimo.plusDays(getItem().getPrazoDias()); //pegar a dataEmprestimo e adicionar o prazo do item especifico
     }
 
     public Item getItem() {
