@@ -35,7 +35,7 @@ public class Pessoa {
     @Override
     public String toString() {
         return "Pessoa{" +
-                "nome='" + nome + '\'' +
+            "nome='" + nome + '\'' +
                 ", matricula='" + matricula + '\'' +
                 ", emprestimos=" + emprestimos +
                 '}';
