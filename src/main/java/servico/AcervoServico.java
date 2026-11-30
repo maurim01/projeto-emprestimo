@@ -25,7 +25,7 @@ public class AcervoServico {
     }
 
     public ArrayList<Item> listar(){
-        return acervoPersistencia.listar("dados/acervo");
+        return acervoPersistencia.listar("dados/acervo.csv");
     }
 
     public void deletar(){}

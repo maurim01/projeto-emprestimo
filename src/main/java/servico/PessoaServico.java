@@ -26,7 +26,7 @@ public class PessoaServico {
         }
     }
     public ArrayList<Pessoa> listar(){
-        return PessoaPersistencia.listar("dados/pessoas");
+        return pessoaPersistencia.listar("dados/pessoas.csv");
     }
 
     public void deletar(){}

@@ -12,7 +12,7 @@ public class PessoaPersistencia {
 
     public void salvar(Pessoa pessoa){}
 
-    public static ArrayList<Pessoa> listar(String caminhoArquivo) {
+    public ArrayList<Pessoa> listar(String caminhoArquivo) {
         ArrayList<Pessoa> pessoas = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader(caminhoArquivo))) {
             String linha;

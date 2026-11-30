@@ -3,22 +3,25 @@ package ui;
 import modelo.Emprestimo;
 import modelo.Item;
 import modelo.Pessoa;
+import persistencia.AcervoPersistencia;
 import persistencia.EmprestimoPersistencia;
-import persistencia.LeitorArquivos;
+import persistencia.PessoaPersistencia;
+import servico.AcervoServico;
 import servico.EmprestimoServico;
-import java.time.LocalDate;
+import servico.PessoaServico;
 
 import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) {
         System.out.println("=== SISTEMA DE CONTROLE DE EMPRÉSTIMOS (LABORATÓRIO) ===\n");
-
+        PessoaServico  pessoaServico = new PessoaServico(new PessoaPersistencia());
+        AcervoServico acervoServico = new AcervoServico(new AcervoPersistencia());
         // 1. Carregar acervo e pessoas dos arquivos CSV
-        ArrayList<Item> acervo = LeitorArquivos.carregarAcervo("dados/acervo.csv");
-        ArrayList<Pessoa> pessoas = LeitorArquivos.carregarPessoas("dados/pessoas.csv");
+       ArrayList<Item> acervo = acervoServico.listar();
+       ArrayList<Pessoa> pessoas = PessoaServico.listar();
 
-        EmprestimoServico servico = new EmprestimoServico();
+        EmprestimoServico servico = new EmprestimoServico( new EmprestimoPersistencia());
 
         // Passo 1: Listar o acervo carregado
         System.out.println("--- LISTA DO ACERVO CARREGADO ---");
