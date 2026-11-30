@@ -13,7 +13,12 @@ import java.util.ArrayList;
 
 public class EmprestimoServico {
 
-    private EmprestimoPersistencia emprestimoPersistencia;
+    // Inicializando diretamente aqui para evitar o valor null e rodar no main:
+    private final EmprestimoPersistencia emprestimoPersistencia;
+
+    public EmprestimoServico(EmprestimoPersistencia emprestimoPersistencia) {
+        this.emprestimoPersistencia = emprestimoPersistencia;
+    }
 
     public void salvar(Emprestimo emprestimo){
         if(emprestimo.getItem().isDisponivel()){
@@ -31,7 +36,7 @@ public class EmprestimoServico {
         if(emprestimo.getItem() != null){
             emprestimo.setDataDevolucaoReal(LocalDate.now()); // atribui a dataDevolucaoReal a data atual
             double valorMulta = emprestimo.getItem().calcularValorMulta(diasAtraso(emprestimo));
-            emprestimoPersistencia.deletar(emprestimo);
+            emprestimoPersistencia.RegistrarDevolução(emprestimo);
         }else{
             System.out.println("precisa ter um item");
         }
@@ -45,4 +50,6 @@ public class EmprestimoServico {
             return 0;
         }
     }
+    //Objects.equals(10, 10L)
+
 }
