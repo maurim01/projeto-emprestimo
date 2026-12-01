@@ -6,7 +6,7 @@ public class Pessoa {
 
     private String nome;
     private String matricula;
-    private ArrayList<Emprestimo> emprestimos;
+    private ArrayList<Emprestimo> emprestimos = new ArrayList<>();
 
     public String getNome() {
         return nome;
