@@ -11,6 +11,4 @@ Projetor;PAT-2001;Epson PowerLite S41;true
 Projetor;PAT-2002;Benq MS550;false
 Kit de Componentes;PAT-3001;Kit Arduino Uno com sensores;true
 Kit de Componentes;PAT-3002;Kit ESP32 com display OLED;true
-Kit de Componentes;PAT-3003;Kit Raspberry Pi 4 com fonte;falseProjetor;PAT-9999;topado;true
-Notebook;PAT-9999;topado;true
-Projetor;PAT-1234;massa;true
+Kit de Componentes;PAT-3003;Kit Raspberry Pi 4 com fonte;false
