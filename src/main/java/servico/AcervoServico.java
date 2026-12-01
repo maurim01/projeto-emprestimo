@@ -29,7 +29,11 @@ public class AcervoServico {
     }
 
     public void deletar(Item item){
-
+        if (Objects.equals(item, buscar(item.getPatrimonio()))){
+            acervoPersistencia.deletar(item.getPatrimonio());
+        }else{
+            throw new IllegalArgumentException("Não é possivel deletar o item que não existe");
+        }
     }
 
     public Item buscar(String patrimonio){

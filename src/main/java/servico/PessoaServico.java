@@ -30,7 +30,11 @@ public class PessoaServico {
     }
 
     public void deletar(Pessoa pessoa){
-        
+        if (Objects.equals(pessoa, buscar(pessoa.getMatricula()))){
+            pessoaPersistencia.deletar(pessoa.getMatricula());
+        }else{
+            throw new IllegalArgumentException("Não é possivel deletar uma pessoa que não existe");
+        }
     }
 
     public Pessoa buscar(String matricula) {

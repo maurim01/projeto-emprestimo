@@ -5,6 +5,7 @@ import modelo.Item;
 import modelo.Pessoa;
 import persistencia.AcervoPersistencia;
 import persistencia.EmprestimoPersistencia;
+import persistencia.PessoaPersistencia;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -14,7 +15,6 @@ import java.util.ArrayList;
 
 public class EmprestimoServico {
 
-    // Inicializando diretamente aqui para evitar o valor null e rodar no main:
     private final EmprestimoPersistencia emprestimoPersistencia;
     private final AcervoPersistencia acervoPersistencia;
 
