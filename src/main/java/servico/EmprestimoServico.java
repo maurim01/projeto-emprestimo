@@ -15,13 +15,21 @@ import java.util.ArrayList;
 public class EmprestimoServico {
 
     private final EmprestimoPersistencia emprestimoPersistencia;
+    private final PessoaServico pessoaServico;
+    private final AcervoServico acervoServico;
 
-    public EmprestimoServico(EmprestimoPersistencia emprestimoPersistencia) {
+    public EmprestimoServico(EmprestimoPersistencia emprestimoPersistencia, PessoaServico pessoaServico, AcervoServico acervoServico) {
         this.emprestimoPersistencia = emprestimoPersistencia;
+        this.pessoaServico = pessoaServico;
+        this.acervoServico = acervoServico;
     }
 
     public void salvar(Emprestimo emprestimo){
         if(emprestimo.getItem().isDisponivel()){
+            //Pessoa donoDoEmprestimo = pessoaServico.buscar(emprestimo.getPessoa().getMatricula());
+            //donoDoEmprestimo.adicionarEmprestimo(emprestimo);
+            Item itemEmprestado = acervoServico.buscar(emprestimo.getItem().getPatrimonio());
+            acervoServico.editarDisponibilidade(itemEmprestado, false);
             emprestimoPersistencia.salvar(emprestimo);
         }else{
             System.out.println("Não tem item disponivel");
@@ -36,6 +44,10 @@ public class EmprestimoServico {
         if(emprestimo.getItem() != null){
             emprestimo.setDataDevolucaoReal(LocalDate.now()); // atribui a dataDevolucaoReal a data atual
             double valorMulta = emprestimo.getItem().calcularValorMulta(diasAtraso(emprestimo));
+            //Pessoa donoDoEmprestimo = pessoaServico.buscar(emprestimo.getPessoa().getMatricula());
+            //donoDoEmprestimo.removerEmprestimo(emprestimo);
+            Item itemEmprestado = acervoServico.buscar(emprestimo.getItem().getPatrimonio());
+            acervoServico.editarDisponibilidade(itemEmprestado, true);
             emprestimoPersistencia.RegistrarDevolucao(emprestimo);
         }else{
             System.out.println("precisa ter um item");

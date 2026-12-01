@@ -19,7 +19,7 @@ public class Main {
         System.out.println("=== SISTEMA DE CONTROLE DE EMPRÉSTIMOS (LABORATÓRIO) ===\n");
         PessoaServico  pessoaServico = new PessoaServico(new PessoaPersistencia());
         AcervoServico acervoServico = new AcervoServico(new AcervoPersistencia());
-        EmprestimoServico emprestimoServico = new EmprestimoServico(new EmprestimoPersistencia());
+        EmprestimoServico emprestimoServico = new EmprestimoServico(new EmprestimoPersistencia(),pessoaServico, acervoServico);
 
        ArrayList<Item> acervo = acervoServico.listar();
        ArrayList<Pessoa> pessoas = pessoaServico.listar();

@@ -32,6 +32,14 @@ public class Pessoa {
         this.emprestimos = emprestimos;
     }
 
+    public void adicionarEmprestimo(Emprestimo emprestimo){
+        this.emprestimos.add(emprestimo);
+    }
+
+    public void removerEmprestimo(Emprestimo emprestimo){
+        this.emprestimos.remove(emprestimo);
+    }
+
     @Override
     public String toString() {
         return "Pessoa{" +

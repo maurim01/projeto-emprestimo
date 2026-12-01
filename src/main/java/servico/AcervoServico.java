@@ -28,6 +28,17 @@ public class AcervoServico {
         return acervoPersistencia.listar("dados/acervo.csv");
     }
 
+    public void editarDisponibilidade(Item item, boolean disponivel){
+        try{
+            Item itemNovo = item;
+            deletar(item);
+            itemNovo.setDisponivel(disponivel);
+            salvar(itemNovo);
+        } catch (Exception e) {
+            throw new RuntimeException("Erro ao editar disponibilidade");
+        }
+    }
+
     public void deletar(Item item){
         if (Objects.equals(item, buscar(item.getPatrimonio()))){
             acervoPersistencia.deletar(item.getPatrimonio());
