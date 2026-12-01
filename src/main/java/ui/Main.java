@@ -60,7 +60,6 @@ public class Main {
                         sc.nextLine();
                         switch (escolha) {
                             case 1:
-
                                 item = new Notebook(patrimonio, descricao);
                                 break;
                             case 2:
@@ -74,6 +73,7 @@ public class Main {
                         }
                         if (item != null) {
                             acervoServico.salvar(item);
+                            System.out.println("Item cadastrado com sucesso!");
                         }
                         break;
                     case 3:

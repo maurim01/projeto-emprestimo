@@ -12,3 +12,5 @@ Projetor;PAT-2002;Benq MS550;false
 Kit de Componentes;PAT-3001;Kit Arduino Uno com sensores;true
 Kit de Componentes;PAT-3002;Kit ESP32 com display OLED;true
 Kit de Componentes;PAT-3003;Kit Raspberry Pi 4 com fonte;false
+Notebook;PAT-9006;ASUS VIVOBOOK 15;true
+Notebook;PAT-1006;ASUS VIVOBOOK 15;true
