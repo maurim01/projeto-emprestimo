@@ -100,4 +100,34 @@ public class AcervoPersistencia {
         }
         return null;
     }
+
+    public void atualizarDisponibilidade(Item itemAtualizado) {
+        String caminho = "dados/acervo.csv";
+        ArrayList<String> linhas = new ArrayList<>();
+
+        try (BufferedReader br = new BufferedReader(new FileReader(caminho))) {
+            String linha;
+            while ((linha = br.readLine()) != null) {
+                if (!linha.trim().isEmpty() && !linha.startsWith("#")) {
+                    String[] partes = linha.split(";");
+                    // partes[1] é o patrimônio
+                    if (partes.length >= 4 && partes[1].equalsIgnoreCase(itemAtualizado.getPatrimonio())) {
+                        linha = partes[0] + ";" + partes[1] + ";" + partes[2] + ";" + itemAtualizado.isDisponivel();
+                    }
+                }
+                linhas.add(linha);
+            }
+        } catch (IOException e) {
+            throw new RuntimeException("Erro ao ler o acervo para atualização: " + e.getMessage());
+        }
+
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(caminho, false))) {
+            for (String l : linhas) {
+                bw.write(l);
+                bw.newLine();
+            }
+        } catch (IOException e) {
+            throw new RuntimeException("Erro ao atualizar disponibilidade no acervo: " + e.getMessage());
+        }
+    }
 }

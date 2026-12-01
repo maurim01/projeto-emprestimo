@@ -58,12 +58,14 @@ public class Emprestimo {
 
     @Override
     public String toString() {
-        return "Emprestimo{" +
-                "dataDevolucaoReal=" + dataDevolucaoReal +
-                ", dataPrevisao=" + dataPrevisao +
-                ", dataEmprestimo=" + dataEmprestimo +
-                ", pessoa=" + pessoa +
-                ", item=" + item +
-                '}';
+        return "Emprestimo: " +
+                "\nPessoa - " +
+                "Nome: " + pessoa.getNome() +
+                " | Matrcula: " + pessoa.getMatricula() +
+                "\n-------------------" +
+                "\nItem " + item +
+                "\nData de devolução real: " + ((dataDevolucaoReal == null) ? "Em aberto" : dataDevolucaoReal) +
+                "\nData de previsão: " + dataPrevisao +
+                "\nData de empresitimo:" + dataEmprestimo;
     }
 }
