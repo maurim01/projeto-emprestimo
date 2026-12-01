@@ -62,8 +62,8 @@ public class Emprestimo {
                 "dataDevolucaoReal=" + dataDevolucaoReal +
                 ", dataPrevisao=" + dataPrevisao +
                 ", dataEmprestimo=" + dataEmprestimo +
-                ", pessoa=" + pessoa +
-                ", item=" + item +
+                ", pessoa=" + pessoa.getMatricula() +
+                ", item=" + item.getPatrimonio() +
                 '}';
     }
 }
