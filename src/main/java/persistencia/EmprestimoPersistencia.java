@@ -14,7 +14,7 @@ public class EmprestimoPersistencia {
         return null; //tem que retornar uma lista de emprestimos
     }
 
-    public void RegistrarDevolução(Emprestimo emprestimo) {
+    public void RegistrarDevolucao(Emprestimo emprestimo) {
 
     }
 

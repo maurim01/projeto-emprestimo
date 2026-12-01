@@ -36,7 +36,7 @@ public class EmprestimoServico {
         if(emprestimo.getItem() != null){
             emprestimo.setDataDevolucaoReal(LocalDate.now()); // atribui a dataDevolucaoReal a data atual
             double valorMulta = emprestimo.getItem().calcularValorMulta(diasAtraso(emprestimo));
-            emprestimoPersistencia.RegistrarDevolução(emprestimo);
+            emprestimoPersistencia.RegistrarDevolucao(emprestimo);
         }else{
             System.out.println("precisa ter um item");
         }
