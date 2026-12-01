@@ -1,6 +1,7 @@
 package teste;
 
 import modelo.Item;
+import servico.MultaFixa;
 import servico.RegraMulta;
 
 public class RegraaMultaTeste extends Item{
@@ -19,6 +20,8 @@ public class RegraaMultaTeste extends Item{
         } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
         }
+
+        System.out.println(new MultaFixa().calcularMulta(15));
 
     }
 }

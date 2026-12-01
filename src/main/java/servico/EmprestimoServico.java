@@ -3,6 +3,7 @@ package servico;
 import modelo.Emprestimo;
 import modelo.Item;
 import modelo.Pessoa;
+import persistencia.AcervoPersistencia;
 import persistencia.EmprestimoPersistencia;
 
 import java.time.LocalDate;
@@ -15,14 +16,19 @@ public class EmprestimoServico {
 
     // Inicializando diretamente aqui para evitar o valor null e rodar no main:
     private final EmprestimoPersistencia emprestimoPersistencia;
+    private final AcervoPersistencia acervoPersistencia;
 
-    public EmprestimoServico(EmprestimoPersistencia emprestimoPersistencia) {
+    public EmprestimoServico(EmprestimoPersistencia emprestimoPersistencia, AcervoPersistencia acervoPersistencia) {
         this.emprestimoPersistencia = emprestimoPersistencia;
+        this.acervoPersistencia = acervoPersistencia;
     }
 
     public void salvar(Emprestimo emprestimo){
         if(emprestimo.getItem().isDisponivel()){
+
+            emprestimo.getItem().setDisponivel(false);
             emprestimoPersistencia.salvar(emprestimo);
+            acervoPersistencia.atualizarDisponibilidade(emprestimo.getItem());
         }else{
             System.out.println("Não tem item disponivel");
         }
@@ -34,9 +40,11 @@ public class EmprestimoServico {
 
     public void RegistrarDevolucao(Emprestimo emprestimo){
         if(emprestimo.getItem() != null){
+            emprestimo.getItem().setDisponivel(true);
             emprestimo.setDataDevolucaoReal(LocalDate.now()); // atribui a dataDevolucaoReal a data atual
             double valorMulta = emprestimo.getItem().calcularValorMulta(diasAtraso(emprestimo));
             emprestimoPersistencia.RegistrarDevolucao(emprestimo);
+            acervoPersistencia.atualizarDisponibilidade(emprestimo.getItem());
         }else{
             System.out.println("precisa ter um item");
         }
