@@ -1,0 +1,16 @@
+# Registro de emprestimos do laboratorio
+# Uma linha por emprestimo, com os campos separados por virgula (seguindo o padrao de acervo.csv e pessoas.csv)
+# Linhas que comecam com # sao comentarios e devem ser ignoradas pelo programa.
+# Campos vazios em dataDevolucaoReal indicam emprestimos ainda em aberto.
+#
+# patrimonio,matricula,dataEmprestimo,dataPrevisao,dataDevolucaoReal
+PAT-1001,202615029001,2026-10-05,2026-10-12,2026-10-11
+PAT-2001,202615029002,2026-10-10,2026-10-13,2026-10-15
+PAT-3001,202615029003,2026-10-18,2026-10-25,2026-10-25
+PAT-1002,202615029004,2026-11-02,2026-11-09,2026-11-12
+PAT-3002,202615029005,2026-11-10,2026-11-17,2026-11-16
+PAT-2002,202615029006,2026-11-15,2026-11-18,
+PAT-1003,202615029007,2026-11-24,2026-12-01,
+PAT-3003,202615029008,2026-11-26,2026-12-03,
+PAT-1001,202615029003,2026-11-28,2026-12-05,
+PAT-1004,202615029001,2026-11-30,2026-12-07,

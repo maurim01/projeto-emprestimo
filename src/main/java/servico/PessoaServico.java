@@ -29,7 +29,9 @@ public class PessoaServico {
         return pessoaPersistencia.listar("dados/pessoas.csv");
     }
 
-    public void deletar(){}
+    public void deletar(Pessoa pessoa){
+        
+    }
 
     public Pessoa buscar(String matricula) {
         return pessoaPersistencia.buscar(matricula, listar());

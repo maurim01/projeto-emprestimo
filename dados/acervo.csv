@@ -2,13 +2,13 @@
 # Uma linha por item, com os campos separados por ponto e virgula.
 # Linhas que comecam com # sao comentarios e devem ser ignoradas pelo programa.
 #
-# tipo;patrimonio;descricao
-Notebook;PAT-1001;Dell Latitude 5440
-Notebook;PAT-1002;Lenovo ThinkPad E14
-Notebook;PAT-1003;Acer Aspire 5
-Notebook;PAT-1004;Dell Vostro 3520
-Projetor;PAT-2001;Epson PowerLite S41
-Projetor;PAT-2002;Benq MS550
-Kit de Componentes;PAT-3001;Kit Arduino Uno com sensores
-Kit de Componentes;PAT-3002;Kit ESP32 com display OLED
-Kit de Componentes;PAT-3003;Kit Raspberry Pi 4 com fonte
+# tipo;patrimonio;descricao;disponivel
+Notebook;PAT-1001;Dell Latitude 5440;false
+Notebook;PAT-1002;Lenovo ThinkPad E14;true
+Notebook;PAT-1003;Acer Aspire 5;false
+Notebook;PAT-1004;Dell Vostro 3520;false
+Projetor;PAT-2001;Epson PowerLite S41;true
+Projetor;PAT-2002;Benq MS550;false
+Kit de Componentes;PAT-3001;Kit Arduino Uno com sensores;true
+Kit de Componentes;PAT-3002;Kit ESP32 com display OLED;true
+Kit de Componentes;PAT-3003;Kit Raspberry Pi 4 com fonte;false

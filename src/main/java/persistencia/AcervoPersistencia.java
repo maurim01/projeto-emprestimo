@@ -6,14 +6,30 @@ import modelo.Notebook;
 import modelo.Projetor;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Objects;
 
 public class AcervoPersistencia {
 
-    public void salvar(Item item){}
+    private final String caminhoArquivo = "dados/acervo.csv";
+
+    public void salvar(Item item){
+        String tipo = item.getClass().getSimpleName();
+        // Inclui o estado de disponibilidade (true/false) separado por ponto e vírgula
+        String linha = tipo + ";" + item.getPatrimonio() + ";" + item.getDescricao() + ";" + item.isDisponivel();
+
+        // O 'true' garante a inserção no final do arquivo (append)
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(caminhoArquivo, true))) {
+            bw.write(linha);
+            bw.newLine();
+        } catch (IOException e) {
+            System.out.println("Erro ao salvar item no acervo: " + e.getMessage());
+        }
+    }
 
     public ArrayList<Item> listar(String caminhoArquivo) {
         ArrayList<Item> itens = new ArrayList<>();
@@ -31,12 +47,18 @@ public class AcervoPersistencia {
                     String patrimonio = partes[1].trim();
                     String descricao = partes[2].trim();
 
+                    // Lê a disponibilidade se existir no arquivo (se não houver, assume true por segurança)
+                    boolean disponivel = true;
+                    if (partes.length >= 4) {
+                        disponivel = Boolean.parseBoolean(partes[3].trim());
+                    }
+
                     if (tipo.equalsIgnoreCase("Notebook")) {
-                        itens.add(new Notebook(patrimonio, descricao));
+                        itens.add(new Notebook(patrimonio, descricao, disponivel));
                     } else if (tipo.equalsIgnoreCase("Projetor")) {
-                        itens.add(new Projetor(patrimonio, descricao));
-                    } else if (tipo.equalsIgnoreCase("Kit de Componentes")) {
-                        itens.add(new KitComponentes(patrimonio, descricao));
+                        itens.add(new Projetor(patrimonio, descricao, disponivel));
+                    } else if (tipo.equalsIgnoreCase("KitComponentes") || tipo.equalsIgnoreCase("Kit de Componentes")) {
+                        itens.add(new KitComponentes(patrimonio, descricao, disponivel));
                     }
                 }
             }
@@ -46,7 +68,26 @@ public class AcervoPersistencia {
         return itens;
     }
 
-    public void deletar(){}
+    public void deletar(String patrimonio){
+        // Pega todos os itens atuais do arquivo
+        ArrayList<Item> itens = listar("dados/acervo.csv");
+
+        // Remove o item da lista cujo patrimônio corresponda ao informado
+        itens.removeIf(item -> item.getPatrimonio().equals(patrimonio));
+
+        // O 'false' no FileWriter faz com que o arquivo seja sobrescrito inteiramente com a lista atualizada
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter("dados/acervo.csv", false))) {
+            for (Item item : itens) {
+                String tipo = item.getClass().getSimpleName();
+                // Grava também o estado atualizado da disponibilidade ao reescrever
+                String linha = tipo + ";" + item.getPatrimonio() + ";" + item.getDescricao() + ";" + item.isDisponivel();
+                bw.write(linha);
+                bw.newLine();
+            }
+        } catch (IOException e) {
+            System.out.println("Erro ao atualizar o acervo após exclusão: " + e.getMessage());
+        }
+    }
 
     public Item buscar(String patrimonio, ArrayList<Item> listaItem){
         if (patrimonio == null || patrimonio.trim().isEmpty()){

@@ -51,5 +51,7 @@ public class EmprestimoServico {
         }
     }
     //Objects.equals(10, 10L)
-
+    public Emprestimo buscar(Emprestimo emprestimo){
+        return emprestimoPersistencia.buscar(emprestimo, listar());
+    }
 }

@@ -28,7 +28,9 @@ public class AcervoServico {
         return acervoPersistencia.listar("dados/acervo.csv");
     }
 
-    public void deletar(){}
+    public void deletar(Item item){
+
+    }
 
     public Item buscar(String patrimonio){
         return acervoPersistencia.buscar(patrimonio, listar());
