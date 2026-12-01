@@ -32,7 +32,7 @@ public class EmprestimoServico {
         return emprestimoPersistencia.listar();
     }
 
-    public void RegistrarDevolução(Emprestimo emprestimo){
+    public void RegistrarDevolucao(Emprestimo emprestimo){
         if(emprestimo.getItem() != null){
             emprestimo.setDataDevolucaoReal(LocalDate.now()); // atribui a dataDevolucaoReal a data atual
             double valorMulta = emprestimo.getItem().calcularValorMulta(diasAtraso(emprestimo));

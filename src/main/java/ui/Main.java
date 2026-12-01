@@ -1,8 +1,6 @@
 package ui;
 
-import modelo.Emprestimo;
-import modelo.Item;
-import modelo.Pessoa;
+import modelo.*;
 import persistencia.AcervoPersistencia;
 import persistencia.EmprestimoPersistencia;
 import persistencia.PessoaPersistencia;
@@ -11,58 +9,153 @@ import servico.EmprestimoServico;
 import servico.PessoaServico;
 
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
         System.out.println("=== SISTEMA DE CONTROLE DE EMPRÉSTIMOS (LABORATÓRIO) ===\n");
         PessoaServico  pessoaServico = new PessoaServico(new PessoaPersistencia());
         AcervoServico acervoServico = new AcervoServico(new AcervoPersistencia());
-        // 1. Carregar acervo e pessoas dos arquivos CSV
+        EmprestimoServico emprestimoServico = new EmprestimoServico(new EmprestimoPersistencia());
+
        ArrayList<Item> acervo = acervoServico.listar();
-       ArrayList<Pessoa> pessoas = PessoaServico.listar();
+       ArrayList<Pessoa> pessoas = pessoaServico.listar();
+       ArrayList<Emprestimo> emprestimos = emprestimoServico.listar();
 
-        EmprestimoServico servico = new EmprestimoServico( new EmprestimoPersistencia());
+        boolean isFuncionando = true;
+        while(isFuncionando){
+            try {
+                System.out.println("=== MENU ===\n1- Listar Acervo\n2- Cadastrar item\n3 - Listar Pessoa\n4 - Realizar Emprestimo" +
+                        "\n5 - Listar Emprestimos\n6 - Registrar Devolução\n0 - Sair");
+                System.out.println("Digite sua opção: ");
+                int opcao = sc.nextInt();
+                sc.nextLine();
 
-        // Passo 1: Listar o acervo carregado
-        System.out.println("--- LISTA DO ACERVO CARREGADO ---");
-        for (Item item : acervo) {
-            System.out.println(item);
-            System.out.println("--------------------------------------------------");
-        }
+                switch (opcao) {
+                    case 1:
+                        ArrayList<Item> itens = acervoServico.listar();
+                        if (itens == null || itens.isEmpty()) {
+                            System.out.println("Não itens no acervo");
+                            break;
+                        }
+                        System.out.println("Lista de itens do acervo:");
+                        for (Item i : itens) {
+                            System.out.println(i.toString());
+                            System.out.println("------------");
+                        }
+                        break;
+                    case 2:
+                        System.out.println("Cadastro de item");
+                        Item item = null;
+                        System.out.println("Insira o patrimonio do item: ");
+                        String patrimonio = sc.nextLine();
+                        System.out.println("Insira a descrição do item: ");
+                        String descricao = sc.nextLine();
+                        System.out.println("Tipo do item\n1 - Notebook\n2 - Projetor\n3 - Kit de componentes");
+                        System.out.println("Insira sua opção: ");
+                        int escolha = sc.nextInt();
+                        sc.nextLine();
+                        switch (escolha) {
+                            case 1:
 
-        if (acervo.isEmpty() || pessoas.isEmpty()) {
-            System.out.println("Aviso: Verifique se os arquivos CSV estão na pasta 'dados/'.");
-            return;
-        }
+                                item = new Notebook(patrimonio, descricao);
+                                break;
+                            case 2:
+                                item = new Projetor(patrimonio, descricao);
+                                break;
+                            case 3:
+                                item = new KitComponentes(patrimonio, descricao);
+                                break;
+                            default:
+                                System.out.println("Insira uma opção válida");
+                        }
+                        if (item != null) {
+                            acervoServico.salvar(item);
+                        }
+                        break;
+                    case 3:
+                        pessoas = pessoaServico.listar();
+                        if (pessoas == null || pessoas.isEmpty()) {
+                            System.out.println("Não há pessoas cadastradas");
+                            break;
+                        }
+                        System.out.println("Lista de pessoas:");
+                        for (Pessoa p : pessoas) {
+                            System.out.println("---------------------");
+                            System.out.println("Nome: " + p.getNome());
+                            System.out.println("Matrícula: " + p.getMatricula());
+                        }
+                        break;
+                    case 4:
+                        System.out.println("Realizar Emprestimo: ");
+                        System.out.println("Insira a matricula da pessoa: ");
+                        String matricula = sc.nextLine();
+                        System.out.println("Insira o patrimonio do item: ");
+                        patrimonio = sc.nextLine();
 
-        Item itemEscolhido = acervo.get(0);
-        Pessoa pessoaEscolhida = pessoas.get(0);
+                        if (pessoaServico.buscar(matricula) == null || acervoServico.buscar(patrimonio) == null) {
+                            System.out.println("Informações inválidas!");
+                            break;
+                        }
+                        Emprestimo ep = new Emprestimo(acervoServico.buscar(patrimonio), pessoaServico.buscar(matricula));
+                        emprestimoServico.salvar(ep);
+                        break;
+                    case 5:
+                        emprestimos = emprestimoServico.listar();
+                        if (emprestimos == null || emprestimos.isEmpty()) {
+                            System.out.println("Não há uma lista de emprestimo disponivel.");
+                            break;
+                        }
+                        System.out.println("Lista de emprestimos:");
+                        for (Emprestimo e : emprestimos) {
+                            System.out.println(e.toString());
+                        }
+                        break;
+                    case 6:
+                        System.out.println("Registo de devolução:");
+                        System.out.println("Digite o patrimonio do item: ");
+                        patrimonio = sc.nextLine();
 
-        // Passo 2: Criar o objeto Empréstimo e chamar o método salvar existente
-        System.out.println("\n--- TENTANDO REALIZAR EMPRÉSTIMO ---");
-        Emprestimo novoEmprestimo = new Emprestimo(
-                itemEscolhido,
-                pessoaEscolhida,
-                java.time.LocalDate.now().plusDays(itemEscolhido.getPrazoDias())
-        );
+                        if (acervoServico.buscar(patrimonio) == null) {
+                            System.out.println("Este item não esta no acervo!");
+                            break;
+                        }
+                        emprestimos = emprestimoServico.listar();
+                        if (emprestimos == null || emprestimos.isEmpty()) {
+                            System.out.println("Não há emprestimos.");
+                            break;
+                        }
+                        Emprestimo emprestimoEncontrado = null;
+                        for (Emprestimo e : emprestimos) {
+                            if (e.getItem().getPatrimonio().equalsIgnoreCase(patrimonio) && e.getDataDevolucaoReal() == null) {
+                                emprestimoEncontrado = e;
+                                break;
+                            }
+                        }
+                        if (emprestimoEncontrado != null) {
+                            emprestimoServico.RegistrarDevolucao(emprestimoEncontrado);
+                            break;
+                        } else {
+                            System.out.println("Item não encontrado.");
+                            break;
+                        }
 
-        // O método salvar na sua classe de serviço verifica se o item está disponível
-        servico.salvar(novoEmprestimo);
-
-        // Passo 3: Listar os empréstimos cadastrados
-        System.out.println("\n--- LISTANDO EMPRÉSTIMOS ---");
-        ArrayList<Emprestimo> emprestimos = servico.listar();
-        if (emprestimos != null) {
-            for (Emprestimo e : emprestimos) {
-                System.out.println("Empréstimo ativo para o item: " + e.getItem().getDescricao());
+                    case 0:
+                        System.out.println("Obrigado por utilizar nosso sistema!");
+                        System.out.println("Saindo...");
+                        isFuncionando = false;
+                        break;
+                    default:
+                        System.out.println("Insira uma opção válida!");
+                }
+            }catch (IllegalArgumentException e){
+                System.out.println(e.getMessage());
             }
         }
-
-        // Passo 4: Registrar a devolução utilizando o método existente
-        System.out.println("\n--- REGISTRANDO DEVOLUÇÃO ---");
-        servico.RegistrarDevolução(novoEmprestimo);
-        System.out.println("Método de devolução chamado com sucesso!");
-
-        System.out.println("\n=== FIM DO ROTEIRO ===");
+        sc.close();
     }
+
 }
